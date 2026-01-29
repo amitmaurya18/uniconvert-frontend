@@ -1,0 +1,49 @@
+<div class="container mt-5">
+  <div class="card tool-card shadow p-4">
+    <h3 class="mb-3">Split PDF</h3>
+
+    <input type="file"
+           class="form-control mb-3"
+           accept="application/pdf"
+           (change)="select($event)">
+
+    <div class="page-range">
+      <input type="number"
+             class="form-control"
+             placeholder="From page"
+             (input)="from.set($any($event.target).valueAsNumber)">
+
+      <input type="number"
+             class="form-control"
+             placeholder="To page"
+             (input)="to.set($any($event.target).valueAsNumber)">
+    </div>
+
+    <div class="info-text">
+      Example: From 2 to 5
+    </div>
+
+    <button class="btn btn-primary w-100 mt-3"
+            (click)="split()">
+      Split
+    </button>
+
+    @if (loading()) {
+      <div class="mt-4">
+        <div class="progress">
+          <div class="progress-bar progress-bar-striped progress-bar-animated"
+               [style.width.%]="progress()">
+            {{ progress() }}%
+          </div>
+        </div>
+      </div>
+    }
+
+    @if (resultFile() && !loading()) {
+      <button class="btn btn-success w-100 mt-4"
+              (click)="download()">
+        Download Split PDF
+      </button>
+    }
+  </div>
+</div>

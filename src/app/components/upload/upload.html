@@ -1,0 +1,36 @@
+<div class="container mt-5">
+  <div class="card p-4 shadow">
+
+    <h3 class="mb-3">Word to PDF Converter</h3>
+
+    <input type="file"
+           class="form-control mb-3"
+           accept=".doc,.docx"
+           (change)="onFileSelect($event)">
+
+    <button class="btn btn-primary w-100"
+            (click)="convertWordToPdf()"
+            [disabled]="loading()">
+      Convert
+    </button>
+
+    @if (loading()) {
+      <div class="mt-4">
+        <div class="progress">
+          <div class="progress-bar progress-bar-striped progress-bar-animated"
+               [style.width.%]="progress()">
+            {{ progress() }}%
+          </div>
+        </div>
+      </div>
+    }
+
+    @if (resultFileName() && !loading()) {
+      <button class="btn btn-success w-100 mt-4"
+              (click)="download()">
+        Download PDF
+      </button>
+    }
+
+  </div>
+</div>

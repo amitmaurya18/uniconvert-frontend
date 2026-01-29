@@ -1,0 +1,16 @@
+<div class="container mt-5">
+  <h2 class="text-center mb-4">All PDF Tools</h2>
+
+  <div class="row g-4">
+    @for (tool of tools; track tool.title) {
+      <div class="col-md-3 col-sm-6">
+        <div class="tool-card shadow"
+             [class]="tool.color"
+             (click)="goTo(tool.route)">
+          <div class="icon">{{ tool.icon }}</div>
+          <h5>{{ tool.title }}</h5>
+        </div>
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,62 @@
+<div class="container mt-5">
+  <div class="card tool-card shadow p-4">
+    <h3 class="mb-3">Merge PDF</h3>
+
+    <input type="file"
+           class="form-control mb-3"
+           multiple
+           accept="application/pdf"
+           (change)="select($event)">
+
+    @if (files().length > 0) {
+      <div cdkDropList
+           class="pdf-list"
+           (cdkDropListDropped)="drop($event)">
+
+        @for (file of files(); let i = $index; track file.name) {
+          <div class="pdf-item" cdkDrag>
+            <span class="drag-icon">☰</span>
+            <span class="file-name">
+            {{ file.name }}
+            </span>
+            <button class="remove-btn"
+                (click)="removeFile(i)"
+                title="Remove file">
+          ✖
+        </button>
+          </div>
+        }
+      </div>
+    }
+
+    <button class="btn btn-primary w-100 mt-3"
+        (click)="merge()"
+        [disabled]="loading() || files().length < 2">
+    Merge
+    </button>
+
+    @if (files().length === 1 && !loading()) {
+  <div class="text-muted mt-2 text-center">
+    Please select at least 2 PDF files to merge
+  </div>
+}
+
+    @if (loading()) {
+      <div class="mt-4">
+        <div class="progress">
+          <div class="progress-bar progress-bar-striped progress-bar-animated"
+               [style.width.%]="progress()">
+            {{ progress() }}%
+          </div>
+        </div>
+      </div>
+    }
+
+     @if (resultFile() && !loading()) {
+      <button class="btn btn-success w-100 mt-4"
+              (click)="download()">
+        Download Merged PDF
+      </button>
+    }
+  </div>
+</div>

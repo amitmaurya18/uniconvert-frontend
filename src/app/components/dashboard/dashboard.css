@@ -1,0 +1,29 @@
+.tool-card {
+  height: 160px;
+  border-radius: 14px;
+  color: #fff;
+  cursor: pointer;
+  text-align: center;
+  padding: 30px 15px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.tool-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.tool-card .icon {
+  font-size: 40px;
+  margin-bottom: 10px;
+}
+
+/* Dark mode support */
+body.dark-mode {
+  background: #121212;
+  color: #eaeaea;
+}
+
+body.dark-mode .tool-card {
+  filter: brightness(0.9);
+}
